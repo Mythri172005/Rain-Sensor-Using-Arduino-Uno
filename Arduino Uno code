@@ -1,0 +1,37 @@
+const int rainAnalogPin = A0;  
+const int rainDigitalPin = 2;   
+const int buzzerPin      = 8;   
+
+
+const int rainThreshold = 500;  
+
+void setup() {
+  Serial.begin(9600);           
+  pinMode(rainDigitalPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+  digitalWrite(buzzerPin, LOW);
+}
+
+void loop() {
+  
+  int analogValue = analogRead(rainAnalogPin);
+
+  
+  int digitalValue = digitalRead(rainDigitalPin);
+
+ 
+  Serial.print("Analog Value: ");
+  Serial.print(analogValue);
+  Serial.print(" | Digital Value: ");
+  Serial.println(digitalValue);
+
+  
+  if (analogValue < rainThreshold || digitalValue == LOW) {
+    Serial.println("Rain detected!");
+    digitalWrite(buzzerPin, HIGH); 
+  } else {
+    digitalWrite(buzzerPin, LOW);  
+  }
+
+  delay(500); 
+}
